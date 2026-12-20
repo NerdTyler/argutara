@@ -1,0 +1,275 @@
+/* Argutara landing page — original CSS only. No Mojang art, no Mojang font,
+   no webfonts at all: system serif/sans, drawn pine silhouettes, stone-dark palette. */
+
+:root {
+  --bg: #0d0b12;
+  --bg-2: #14101d;
+  --panel: #1a1526;
+  --panel-edge: #352a4a;
+  --ink: #e8e0d0;
+  --muted: #a79bb8;
+  --ember: #e08a3c;
+  --ember-bright: #ffb35c;
+  --pine: #2e4a3a;
+  --pine-dark: #16241c;
+  --blood: #8a2f3a;
+  --warn-bg: #2a1418;
+  --warn-edge: #6e2a33;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 50% -120px, #2b2140 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-2), var(--bg) 420px);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  line-height: 1.55;
+}
+
+a { color: var(--ember-bright); }
+a:hover { color: #ffd08a; }
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
+  word-break: break-all;
+}
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+/* ---------- update banner ---------- */
+.update-banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  background: #241a38;
+  border-bottom: 1px solid var(--ember);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+.update-banner[hidden] { display: none; }
+.update-banner button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--panel-edge);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0.3rem 0.8rem;
+}
+.update-banner #update-refresh {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: #1d1206;
+  font-weight: 700;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 4.5rem 1.25rem 3rem;
+  overflow: hidden;
+}
+/* Pine silhouettes: pure CSS triangles on trunks, layered along the hero floor. */
+.pines {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 120px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.pines span {
+  position: absolute;
+  bottom: 0;
+  width: 0; height: 0;
+  border-left: 34px solid transparent;
+  border-right: 34px solid transparent;
+  border-bottom: 96px solid var(--pine-dark);
+}
+.pines span::after {
+  content: "";
+  position: absolute;
+  left: -22px; top: 34px;
+  border-left: 22px solid transparent;
+  border-right: 22px solid transparent;
+  border-bottom: 64px solid var(--pine);
+}
+.pines span:nth-child(1) { left: 2%;  transform: scale(1.25); }
+.pines span:nth-child(2) { left: 12%; transform: scale(0.8);  opacity: 0.7; }
+.pines span:nth-child(3) { left: 24%; transform: scale(0.55); opacity: 0.5; }
+.pines span:nth-child(4) { left: 47%; transform: scale(0.45); opacity: 0.4; }
+.pines span:nth-child(5) { right: 24%; transform: scale(0.55); opacity: 0.5; }
+.pines span:nth-child(6) { right: 12%; transform: scale(0.8);  opacity: 0.7; }
+.pines span:nth-child(7) { right: 2%;  transform: scale(1.25); }
+
+.eyebrow {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 8vw, 4.6rem);
+  letter-spacing: 0.04em;
+  font-variant: small-caps;
+  text-shadow: 0 2px 0 #000, 0 0 34px rgba(224, 138, 60, 0.28);
+}
+.splash {
+  margin: 0.4rem 0 1.2rem;
+  color: var(--ember-bright);
+  font-style: italic;
+  font-size: 1.15rem;
+  min-height: 1.6em;
+}
+.lede {
+  max-width: 44rem;
+  margin: 0 auto 1.8rem;
+  font-size: 1.08rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+.hero-note { margin: 0; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-bottom: 3px solid #0a0710;
+  border-radius: var(--radius);
+  padding: 0.65rem 1.3rem;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--ember); color: #fff; }
+.btn-primary {
+  background: linear-gradient(180deg, #b96a28, #8a4d1a);
+  border-color: var(--ember);
+  color: #fff7ea;
+  font-weight: 700;
+}
+.btn-primary:hover { background: linear-gradient(180deg, #d17c33, #9c5820); color: #fff; }
+.btn-small { padding: 0.4rem 0.9rem; font-size: 0.92rem; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- layout ---------- */
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+}
+section {
+  margin: 2.6rem 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--panel-edge);
+}
+h2 {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  font-size: 1.9rem;
+  margin: 0 0 0.8rem;
+}
+h2::before { content: "\25C6  "; color: var(--ember); font-size: 0.7em; vertical-align: 0.25em; }
+h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+
+.download-grid {
+  list-style: none;
+  margin: 1.2rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+.download-grid li, .login-card, .identity-box {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+.download-grid p { margin: 0.4rem 0 0.8rem; }
+.sha { font-size: 0.78rem; word-break: break-all; min-height: 1em; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.4rem;
+}
+.steps li { margin: 0.45rem 0; }
+
+/* ---------- login ---------- */
+.login-methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+.login-card label {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0.6rem 0 0.3rem;
+}
+.login-card input {
+  width: 100%;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: #0f0c17;
+  border: 1px solid var(--panel-edge);
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.login-card input:focus { outline: 2px solid var(--ember); outline-offset: 1px; }
+.login-card-warn { background: var(--warn-bg); border-color: var(--warn-edge); }
+.warn { font-size: 0.95rem; }
+.identity-box { margin-top: 1rem; border-color: var(--pine); }
+.login-message { min-height: 1.5em; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.login-message.ok { color: #9fd6a8; }
+.login-message.err { color: #f0a3ab; }
+
+#changelog-notes li { margin: 0.5rem 0; }
+
+footer {
+  border-top: 1px solid var(--panel-edge);
+  padding: 1.6rem 1.25rem 2.6rem;
+  text-align: center;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+@media (max-width: 560px) {
+  .hero { padding-top: 3rem; }
+  .pines span:nth-child(3), .pines span:nth-child(5) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

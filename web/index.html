@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argutara — a dark-fantasy voxel sandbox</title>
+<meta name="description" content="Argutara: a modding-first, dark-fantasy voxel sandbox. Free and open source (MIT). Play in your browser or download for Windows, Linux, macOS, and Android. Your Nostr key is your account.">
+<meta name="theme-color" content="#0d0b12">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Argutara">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="update-banner" class="update-banner" hidden>
+  <span>A new version of this page is ready.</span>
+  <button id="update-refresh" type="button">Refresh to update</button>
+  <button id="update-dismiss" type="button" aria-label="Dismiss update notice">Later</button>
+</div>
+
+<header class="hero">
+  <div class="pines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="eyebrow">Argutus &middot; free &middot; open source (MIT) &middot; no ads, no premium</p>
+  <h1>Argutara</h1>
+  <p id="splash" class="splash">The pines remember.</p>
+  <p class="lede">
+    A modding-first voxel sandbox with a dark-fantasy heart: seeded biomes, caves and
+    chasms, farming and sorcery, machines as a full parallel path to magic, faction
+    villages, party modes, and multiplayer. Controller and keyboard/mouse are both
+    first-class. Your Nostr key is your account — there is no other sign-up.
+  </p>
+  <div class="hero-actions">
+    <a id="play-link" class="btn btn-primary" href="play/">&#9654; Play in Browser</a>
+    <a class="btn" href="#download">Download</a>
+    <a class="btn" href="#login">Nostr login</a>
+  </div>
+  <p class="hero-note">
+    Current version: <strong id="version-label">v0.11.0</strong>
+    <span id="version-status" class="muted">(checking for the published build manifest&hellip;)</span>
+  </p>
+</header>
+
+<main>
+  <section id="download" aria-labelledby="download-h">
+    <h2 id="download-h">Download</h2>
+    <p>
+      Same version, same features, every platform — only input and performance
+      adaptations differ. Desktop builds can keep themselves updated (opt-in, off by
+      default); the browser and installed-app versions update by refreshing.
+    </p>
+    <ul class="download-grid">
+      <li>
+        <h3>Browser</h3>
+        <p>No install. Runs the web build right here; on iPhone/iPad, add it to your
+           Home Screen (instructions below) and it behaves like an app.</p>
+        <a class="btn btn-primary" href="play/">Play in Browser</a>
+      </li>
+      <li>
+        <h3>Windows</h3>
+        <p>Windows 10/11, 64-bit.</p>
+        <a class="btn download-link" data-platform="windows" href="downloads/Argutara.exe">Argutara-windows.zip</a>
+        <p class="sha muted" data-sha="windows"></p>
+      </li>
+      <li>
+        <h3>Linux</h3>
+        <p>64-bit. Unzip and run <code>Argutara.x86_64</code>.</p>
+        <a class="btn download-link" data-platform="linux" href="downloads/Argutara.x86_64">Argutara-linux.zip</a>
+        <p class="sha muted" data-sha="linux"></p>
+      </li>
+      <li>
+        <h3>macOS</h3>
+        <p>Universal (Apple silicon + Intel). Requires macOS 13+ on Apple
+           silicon, macOS 11+ on Intel. Ad-hoc signed, not notarized (no paid
+           Apple Developer account — the game is free). In order:
+           <strong>1.</strong> Drag <strong>Argutara.app into Applications first</strong>
+           and delete any older Argutara.app copies (approval is per copy —
+           opening a stale copy gives &ldquo;can&rsquo;t be opened&rdquo; -47).
+           <strong>2.</strong> Open it from Applications once; macOS will block it.
+           <strong>3.</strong> <strong>System Settings &rarr; Privacy &amp; Security</strong>,
+           scroll down, click <strong>Open Anyway</strong> next to Argutara, confirm Open.
+           Still -47? In Terminal:
+           <code>xattr -dr com.apple.quarantine /Applications/Argutara.app</code>
+           then open it normally. A READ ME with these steps is inside the zip.</p>
+        <a class="btn download-link" data-platform="macos" href="downloads/Argutara.zip">Argutara-macos.zip</a>
+        <a class="btn" href="downloads/Argutara-macos.tar.gz">Argutara-macos.tar.gz</a>
+        <p class="sha muted" data-sha="macos"></p>
+      </li>
+      <li>
+        <h3>Android (APK)</h3>
+        <p>Direct APK sideload — no Play Store. Your phone will ask you to allow
+           installs from your browser; updates are a prompt to install the new APK,
+           never silent.</p>
+        <a class="btn download-link" data-platform="android" href="downloads/Argutara-android.apk">Argutara-android.apk</a>
+        <p class="sha muted" data-sha="android"></p>
+        <p class="muted small">
+          Previous version kept for rollback:
+          <a id="previous-apk" href="downloads/Argutara-android-previous.apk">Argutara-android-previous.apk</a>
+          <span id="previous-apk-version"></span>
+        </p>
+      </li>
+      <li>
+        <h3>iPhone / iPad</h3>
+        <p>No App Store build. The browser version installs as a web app (PWA) —
+           see the steps below. Same game, touch controls included.</p>
+        <a class="btn" href="#ios">Add to Home Screen</a>
+      </li>
+    </ul>
+    <p class="muted small">
+      <strong>Auto-update not updating?</strong> Builds before v0.23.5 had a broken
+      updater (it could download but never apply). Download the current build
+      manually from this page once — v0.23.5+ updates itself correctly after that
+      (opt-in in Options &rarr; &ldquo;Keep game updated automatically&rdquo;, or
+      Check for Updates). Your worlds and identity are stored separately and
+      survive the replacement.
+    </p>
+    <p id="download-status" class="muted small">
+      Download links point at the published build folder. If a link 404s, that
+      platform's build has not been published to this host yet — the game itself
+      reports the same thing honestly in its update check.
+    </p>
+  </section>
+
+  <section id="login" aria-labelledby="login-h">
+    <h2 id="login-h">Nostr login</h2>
+    <p>
+      Argutara accounts are Nostr identities. Set yours here and the browser
+      build picks it up automatically (this page stores <strong>only your public
+      npub</strong>, in your browser's local storage, under <code>argutus_npub</code>).
+      Servers verify you with a signed challenge — your private key never leaves
+      your device and is never sent to this site.
+    </p>
+
+    <div id="saved-identity" class="identity-box" hidden>
+      <p>Saved identity: <code id="saved-npub"></code></p>
+      <p class="muted small">The browser build will use this npub. Signing still happens
+         in your signer / in the game, never on this page.</p>
+      <button id="clear-identity" type="button" class="btn btn-small">Forget this identity</button>
+    </div>
+
+    <div class="login-methods">
+      <div class="login-card">
+        <h3>1. Browser extension signer <span class="muted">(recommended)</span></h3>
+        <p id="extension-status" class="muted">Checking for a Nostr extension
+           (<code>window.nostr</code>)&hellip;</p>
+        <button id="extension-login" type="button" class="btn" disabled>Connect extension</button>
+      </div>
+
+      <div class="login-card">
+        <h3>2. Paste your npub</h3>
+        <label for="npub-input">Public key (npub1&hellip;)</label>
+        <input id="npub-input" type="text" inputmode="text" autocomplete="off"
+               autocapitalize="off" spellcheck="false" placeholder="npub1&hellip;">
+        <button id="npub-save" type="button" class="btn">Save npub</button>
+      </div>
+
+      <div class="login-card login-card-warn">
+        <h3>3. Paste your nsec <span class="muted">(last resort)</span></h3>
+        <p class="warn">
+          <strong>Warning:</strong> anyone with your nsec <em>is</em> you, everywhere on
+          Nostr. Only paste it on a page you trust, on your own device. Here it is used
+          <strong>locally in this tab, once, to derive your public npub</strong> — it is
+          never stored, never sent anywhere, and the field is cleared immediately.
+          Prefer the extension or npub options above.
+        </p>
+        <label for="nsec-input">Private key (nsec1&hellip;)</label>
+        <input id="nsec-input" type="password" autocomplete="off"
+               autocapitalize="off" spellcheck="false" placeholder="nsec1&hellip;">
+        <button id="nsec-derive" type="button" class="btn">Derive npub locally</button>
+      </div>
+    </div>
+    <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+    <p class="muted small">
+      No Nostr identity yet? The game can generate a local one on-device, or link an
+      existing npub and sign challenges in your external signer. Profile names resolve
+      from relay kind-0 events.
+    </p>
+  </section>
+
+  <section id="ios" aria-labelledby="ios-h">
+    <h2 id="ios-h">iPhone / iPad: Add to Home Screen</h2>
+    <ol class="steps">
+      <li>Open this page in <strong>Safari</strong> (the install option only exists there).</li>
+      <li>Tap the <strong>Share</strong> button (square with an arrow pointing up).</li>
+      <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+      <li>Tap <strong>Add</strong>. Argutara now launches full-screen from its own
+          icon, like an app.</li>
+      <li>When an update is ready, the app shows a refresh banner — tap it and you're
+          on the new version. No App Store, no account.</li>
+    </ol>
+    <p class="muted small" id="ios-hint" hidden>
+      You're on an Apple device: if you don't see a Share button, you're probably in an
+      in-app browser — open this page in Safari first.
+    </p>
+    <p class="muted small">
+      Honest limit: iOS web apps get less storage and background freedom than native
+      apps, and Safari's graphics performance decides the frame rate. The feature set
+      is the same; the performance scaling adapts.
+    </p>
+  </section>
+
+  <section id="packs-mods" aria-labelledby="packs-h">
+    <h2 id="packs-h">Texture packs &amp; mods</h2>
+    <div class="two-col">
+      <div>
+        <h3>Texture packs</h3>
+        <p>
+          The built-in pack is original 32&times; dark-fantasy art, painted in code.
+          User packs are a folder or zip of PNGs — include only what you changed,
+          the rest falls back to built-in. You can also drop a Minecraft resource
+          pack zip you already own onto the game window and it maps the textures
+          over (biome tint included). Imported packs are yours; the game never
+          redistributes them.
+        </p>
+      </div>
+      <div>
+        <h3>Mods</h3>
+        <p>
+          Modding-first, in tiers: data packs (no code), sandboxed Lua scripts, and
+          first-party Rust modules. The Argutus systems — factions and governments,
+          companies, market, races, faith, justice, crown, tournaments, MMO classes,
+          sorcery — ship as modules on the same public mod API you get. If the API
+          can't build them, the API isn't done. Everything is MIT open source,
+          including the algorithm-adjacent parts: no premium tiers, no ads.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="changelog" aria-labelledby="changelog-h">
+    <h2 id="changelog-h">Version &amp; changelog</h2>
+    <p>Latest published version: <strong id="changelog-version">v0.11.0</strong></p>
+    <div id="changelog-notes">
+      <ul>
+        <li><strong>v0.11.0 — Block variants:</strong> 145 blocks auto-generated from
+            materials (stairs/slabs/walls/fences/doors/&hellip;), 16-color dyed sets,
+            polished/chiseled/cracked/mossy stone. Honest limit: variant shapes still
+            render as textured cubes this pass; true geometry is a meshing follow-up.</li>
+        <li><strong>v0.10.0 — Hydrology:</strong> oceans and lakes, beaches, ice, kelp
+            and grave-coral, lava pools, swimming and drowning, boats, buckets.
+            Rivers/waterfalls are partial — full flow levels remain roadmap.</li>
+        <li><strong>v0.9.1 — UI/controls:</strong> Minecraft-style HUD with a dark gothic
+            tint (original art), chat and <code>/</code> commands, Jade look-at panel,
+            F3 debug overlay, crafting as both a searchable list and a shaped grid.</li>
+        <li><strong>v0.9.0 — Party modes:</strong> all 14 modes (Spleef, Bedwars,
+            Hunger Games, Murder Mystery, &hellip;) with original gothic template
+            levels, NPC fill, and prize pools with a named house cut — no burned money.</li>
+        <li><strong>v0.8.0 — Machines:</strong> ember/steam engines, conduits, auto
+            harvester/miner, genetics lab, turrets, conveyors, blight scrubber —
+            electricity as a full parallel path to sorcery.</li>
+        <li><strong>v0.7.0 — Structures:</strong> faction villages with citizen
+            villagers, professions, trading and tax; semi-rare dungeons.</li>
+        <li><strong>v0.6.0 — Mobs I:</strong> bone archers, spiders, goblins, wolves,
+            bears, biome husk variants, day/night/underground spawn tables.
+            No creepers, ever.</li>
+        <li><strong>v0.5.0 — Farming, breeding, sorcery, the Blight:</strong> 11 crops,
+            animal breeds and sorcery-gated cross-species hybrids, aspect research,
+            infusion, golems, per-chunk corruption with mitigation on both paths.</li>
+        <li><strong>v0.4.0 — Worldgen II:</strong> six biomes with distinct materials
+            and ore affinities, natural caves, chasms, ore veins, taller world.</li>
+      </ul>
+      <p class="muted small">Earlier slices: survival basics, texture-pack import,
+         Nostr login, Rust dedicated server, opt-in auto-update, LAN/host/join
+         multiplayer. When a newer build is published, this section is replaced by
+         the release notes from the update manifest.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Argutara is free and open source under the MIT license — game, levels, mod API,
+    and server. Built-in art is original; no Mojang assets, fonts, or code. Not affiliated
+    with Mojang or Microsoft.
+  </p>
+  <p class="muted small">
+    <a href="../">Argutus Social</a> &middot; <a href="https://book.argutus.party/">Argutus Book</a> &middot; <a href="https://argutus.party/">argutus.party</a> &middot; identity is a Nostr key &middot;
+    the pines remember
+  </p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

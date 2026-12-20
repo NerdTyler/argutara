@@ -1,0 +1,30 @@
+{
+  "version": "0.23.64",
+  "notes": "Argutara v0.23.64 (auto-published)",
+  "builds": {
+    "windows": {
+      "url": "https://argutus.party/play/downloads/Argutara-windows.zip?v=0.23.64",
+      "sha256": "22184014833798f946325cb0c88735b5d623f31b9faeb91ba90dbf1553593247",
+      "size": 55000954
+    },
+    "linux": {
+      "url": "https://argutus.party/play/downloads/Argutara-linux.zip?v=0.23.64",
+      "sha256": "4cdc5c072232dada0b049e9b7a1c640e0e98d281c128c60409c2797e79d29cda",
+      "size": 46271479
+    },
+    "macos": {
+      "url": "https://argutus.party/play/downloads/Argutara.zip?v=0.23.64",
+      "sha256": "7fd2c4c201d82953a95103b82035a5a662067ed6de9b3a80b42a5ebba2d166e3",
+      "size": 80168814
+    },
+    "web": {
+      "url": "https://argutus.party/play/play/"
+    },
+    "android": {
+      "url": "https://argutus.party/play/downloads/Argutara-android.apk?v=0.23.64",
+      "sha256": "4a19f565724b023a4c48a29c07724d7387c6e89a8a7b7e771898b962a23b6479",
+      "size": 69366401
+    }
+  },
+  "previous": {}
+}
