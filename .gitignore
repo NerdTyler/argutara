@@ -1,0 +1,26 @@
+# Build output / exports
+build/
+*.zip
+docs/slice2.png
+
+# Rust
+rust/target/
+
+# Godot editor state + generated bridge libraries
+# (build them with scripts/build_bridge.sh; never commit binaries)
+godot/.godot/
+godot/bin/*.so
+godot/bin/*.dll
+godot/bin/*.dylib
+godot/android/
+
+# Python bytecode (any lane's __pycache__, not just scripts/)
+__pycache__/
+*.py[cod]
+
+# Local publish target/credentials — copy
+# scripts/publish.local.env.example to scripts/publish.local.env
+# and fill in locally; the real file must never be committed.
+scripts/publish.local.env
+*.local.env
+!*.local.env.example
