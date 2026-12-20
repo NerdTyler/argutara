@@ -1,0 +1,8 @@
+# Data-pack tier: no code. Slice 4 makes the engine load this for real;
+# Slice 0 fixes the format so the API proof has a target.
+[[block]]
+id = "examplemod:ember_block"
+hardness = 1.5
+tool = "argutus:pickaxe"
+drops = "examplemod:ember_block"
+light_level = 9

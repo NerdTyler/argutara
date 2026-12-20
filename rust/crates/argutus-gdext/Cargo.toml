@@ -1,0 +1,29 @@
+[package]
+name = "argutus-gdext"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+argutus-core = { path = "../argutus-core" }
+# experimental-threads: REQUIRED for threaded meshing. Without it
+# gdext's single-threaded binding panics on any worker-thread call
+# (proven Lane C: panic + task never completes). With it, pure
+# functions like mesh_chunk may run on WorkerThreadPool threads;
+# stateful scheduler calls stay main-thread-only by convention.
+godot = { version = "0.4", features = ["api-4-3", "experimental-threads"] }
+# Proximity voice codec (Lane B): `opus` 0.4 over opusic-sys, which
+# builds bundled libopus (BSD-3-Clause) via cmake — no system
+# libopus headers needed, proven on this VM. Desktop gdext only:
+# web/Android/Quest run without the bridge and keep the GDScript
+# ADPCM codec (voice_audio.gd probes opus_available()).
+opus = { version = "0.4", optional = true }
+
+[features]
+default = ["opus"]
+# Cross builds (macOS/Windows via zig) skip opus: opusic-sys needs a
+# cmake C toolchain per target. Voice falls back to GDScript ADPCM,
+# which voice_audio.gd already probes via opus_available().
+opus = ["dep:opus"]

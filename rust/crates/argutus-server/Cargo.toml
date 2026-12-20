@@ -1,0 +1,16 @@
+[package]
+name = "argutus-server"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rust dedicated server for Argutus Voxel: WebSocket JSON protocol, Nostr signed-challenge login, authoritative edits and mobs."
+
+[[bin]]
+name = "argutus-server"
+path = "src/main.rs"
+
+[dependencies]
+argutus-core = { path = "../argutus-core" }
+serde_json = "1.0"
+k256 = { version = "0.13", features = ["schnorr"] }
+sha2 = "0.10"

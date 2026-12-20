@@ -1,0 +1,8 @@
+# Example mod manifest — the shape every mod declares.
+# The mod id is also its content namespace: examplemod:ember_block, etc.
+id = "examplemod"
+name = "Example Mod"
+version = "0.1.0"
+api_version = 1
+side = "both"
+dependencies = []

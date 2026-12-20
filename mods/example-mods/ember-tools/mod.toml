@@ -1,0 +1,5 @@
+id = "embertools"
+name = "Ember Tools"
+version = "1.0.0"
+api_version = 1
+description = "Example mod: ember-infused tools via shaped recipes."

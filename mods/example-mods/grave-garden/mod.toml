@@ -1,0 +1,5 @@
+id = "gravegarden"
+name = "Grave Garden"
+version = "1.0.0"
+api_version = 1
+description = "Example data-pack mod: gravebloom variants (define material, get variants free)."
