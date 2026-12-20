@@ -20,6 +20,22 @@ isn't notarized, so first launch is right-click → Open.
 
 ![Spawn](docs/qa/spawn.png)
 
+## Downloads
+
+Current builds live on the site, same files the in-game updater
+uses:
+
+- [Windows](https://argutus.party/play/downloads/Argutara-windows.zip)
+- [Linux](https://argutus.party/play/downloads/Argutara-linux.zip)
+- [macOS](https://argutus.party/play/downloads/Argutara.zip)
+  (not notarized — first launch is right-click → Open)
+- [Android](https://argutus.party/play/downloads/Argutara-android.apk)
+  (sideload; allow installs from your browser if it asks)
+- Or just [play in the browser](https://argutus.party/play/play/)
+
+Checksums for the current version are in
+[version.json](https://argutus.party/play/version.json).
+
 ## What's in it
 
 - A seeded, infinite world: biomes, rivers, oceans, caves, ores,
