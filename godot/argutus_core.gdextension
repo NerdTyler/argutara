@@ -1,0 +1,12 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = "4.3"
+reloadable = true
+
+[libraries]
+linux.debug.x86_64 = "res://bin/libargutus_gdext.so"
+linux.release.x86_64 = "res://bin/libargutus_gdext.so"
+windows.debug.x86_64 = "res://bin/argutus_gdext.dll"
+windows.release.x86_64 = "res://bin/argutus_gdext.dll"
+macos.debug = "res://bin/libargutus_gdext.dylib"
+macos.release = "res://bin/libargutus_gdext.dylib"

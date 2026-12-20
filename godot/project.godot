@@ -1,0 +1,34 @@
+; Engine configuration file.
+; Argutara — Godot client.
+
+config_version=5
+
+[application]
+
+config/name="Argutara"
+config/version="0.23.44"
+config/custom_user_dir_name="Argutus Voxel"
+config/description="Modding-first voxel sandbox. Dark fantasy, Argutus rules. Working title."
+run/main_scene="res://main.tscn"
+config/icon="res://icon.svg"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation="sensor"
+
+[rendering]
+
+textures/default_filters/use_nearest_mipmap_filter=true
+textures/vram_compression/import_etc2_astc=true
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.05, 0.04, 0.06, 1)
+
+[xr]
+
+openxr/enabled=true
